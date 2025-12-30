@@ -1,25 +1,27 @@
-import logo from './logo.svg';
-import './App.css';
+//채널 가져오기
+import { useState } from "react"
+import { ThemeContext } from "./components/ThemeContext"
+import Page from "./components/Page";
 
-function App() {
+const App = () => {
+   //false : 라이트 모드 true : 다크모드 
+  const [isDark, setIsDark] = useState(false);
+
+  const style = {
+    backgroundColor : isDark ? "#333" :" #eee",
+    color : isDark ? "#fff" : "#222",
+    height : '30vh'
+  }
+
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
+    <ThemeContext.Provider value={{isDark, setIsDark}}> 
+      <div className = 'app' style = {style}>
+        <h1> Context 사용 </h1>
+        <Page/>
+      </div>
+    </ThemeContext.Provider>
+  )
 }
 
-export default App;
+export default App
